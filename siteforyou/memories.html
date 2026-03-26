@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наши моменты 💫</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="section">
+    <h2>Attention💫</h2>
+
+    <p>You are the best thing that has ever happened in my life. <br>
+        Every moment, every minute with you feels indescribable. <br>
+        You are my joy, my happiness, my love for a lifetime. <br>
+        Thank you for being in my life, and thank you for being by my side.<br> 
+        And now… keep going. 💗
+    </p>
+    
+<div class="card">
+    <img src="фотки/photo1.jpeg" style="width:230px; height:380px; border-radius:15px;">
+    <p>Думаю, началось все именно с такого взгляда...</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo2.jpeg" style="width:230px; height: 380px;border-radius:15px;">
+    <p>Красивые</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo3.jpeg" style="width:230px; height: 380px;border-radius:15px;">
+    <p>Тут ты супер милашка</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo4.jpeg" style="width:280px; height: 380px;border-radius:15px;">
+    <p>Ну вообще крутые, ехали на репетицию вальса</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo6.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>Улыбашка, кому так улыбается не понятно. А так тоже классная фотка!</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo8.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>Ваай, красивый, такой крутой здесь😎</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo9.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>Без слов, love you</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo10.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>А эта фотка просто красивая и упитанная я😂</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+
+<script>
+let likes = localStorage.getItem("likes") || 0;
+document.getElementById("likeCount").innerText = likes + " лайков";
+
+function like() {
+    likes++;
+    localStorage.setItem("likes", likes);
+    document.getElementById("likeCount").innerText = likes + " лайков";
+}
+
+function addComment() {
+    let input = document.getElementById("commentInput");
+    let comment = input.value;
+
+    if (comment === "") return;
+
+    let comments = JSON.parse(localStorage.getItem("comments")) || [];
+    comments.push(comment);
+    localStorage.setItem("comments", JSON.stringify(comments));
+
+    renderComments();
+    input.value = "";
+}
+
+function renderComments() {
+    let comments = JSON.parse(localStorage.getItem("comments")) || [];
+    let list = document.getElementById("comments");
+    list.innerHTML = "";
+
+    comments.forEach(c => {
+        let li = document.createElement("li");
+        li.innerText = c;
+        list.appendChild(li);
+    });
+}
+
+renderComments();
+</script>
+
+    <!-- переход дальше -->
+    <a href="memories2.html" class="btn">Дальше </a>
+</section>
+
+</body>
+</html>

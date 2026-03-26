@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наши моменты 💫</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="section">
+    <h2>Продолжаем смотреть и улыбаться...</h2>
+
+    <p>Ислам, улыбайся почаще и я сделаю все возможное для этого. <br>
+        Тебе очень идет улыбка. <br>
+        И кстати, ты не забывай, что ты выиграл свой самый ценный и крутой джекпот в жизни. <br>
+        Конечно же меня💗
+    </p>
+    
+<div class="card">
+    <img src="фотки/photo11.jpeg" style="width:230px; height:380px; border-radius:15px;">
+    <p>Мы смотримся прекрасно, красивый и стильный ты; эптеп бир нерсе болуп жургон мен</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo12.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>Жду, уже умираю, пока ты обратишь на меня внимание😩</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo13.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>Ты в шоке от того, что я тебя обнимаю или от того, что я такая красивая?</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo14.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>Ой, ну тут вообще, красавчик красавчик</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo15.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>А тут мы оба в шоке от того, что ты приехал в кгуста</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo17.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>Baby, don't cry</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo18.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>Ваааай, здесь аж колени трясутся от неземной красоты и харизмы😍</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo19.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>"Срочно сфотаться, быстрееей, надо сфотаться"😂</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+<div class="card">
+    <img src="фотки/photo23.jpeg" style="width:300px; height: 380px;border-radius:15px;">
+    <p>Мы хорошо смотримся, дополняем друг друга и очень красивые</p>
+    <button onclick="like()">❤️ Лайк</button>
+    <p id="likeCount">0 лайков</p>
+
+    <input type="text" id="commentInput" placeholder="Написать комментарий...">
+    <button onclick="addComment()">Отправить</button>
+
+    <ul id="comments"></ul>
+</div>
+
+<script>
+let likes = localStorage.getItem("likes") || 0;
+document.getElementById("likeCount").innerText = likes + " лайков";
+
+function like() {
+    likes++;
+    localStorage.setItem("likes", likes);
+    document.getElementById("likeCount").innerText = likes + " лайков";
+}
+
+function addComment() {
+    let input = document.getElementById("commentInput");
+    let comment = input.value;
+
+    if (comment === "") return;
+
+    let comments = JSON.parse(localStorage.getItem("comments")) || [];
+    comments.push(comment);
+    localStorage.setItem("comments", JSON.stringify(comments));
+
+    renderComments();
+    input.value = "";
+}
+
+function renderComments() {
+    let comments = JSON.parse(localStorage.getItem("comments")) || [];
+    let list = document.getElementById("comments");
+    list.innerHTML = "";
+
+    comments.forEach(c => {
+        let li = document.createElement("li");
+        li.innerText = c;
+        list.appendChild(li);
+    });
+}
+
+renderComments();
+</script>
+
+    <!-- переход дальше -->
+    <a href="joke.html" class="btn">А теперь переходим к интересному...</a>
+</section>
+
+</body>
+</html>
